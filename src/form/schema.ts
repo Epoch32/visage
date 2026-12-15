@@ -262,7 +262,7 @@ export class ObjectSchema<T extends Record<string, any>> extends Schema<T> {
         const path = basePath || "input";
         return {
           success: false,
-          issues: [{ path, message: "Input object is required, received " + String(value) }]
+          issues: [{ path, message: `Input object is required, received ${String(value)}` }]
         };
       }
     }

@@ -1,6 +1,6 @@
 import * as t from "@babel/types";
 import { getTagName, isComponentTag, transformComponentElement } from "./transforms/components";
-import { generateTemplateInstance, processElement } from "./transforms/elements";
+import { generateTemplateInstance, normalizeJsxText, processElement } from "./transforms/elements";
 import type { CompilerContext, DynamicBinding } from "./types";
 
 export function transformJsxNode(
@@ -11,7 +11,7 @@ export function transformJsxNode(
     const children = node.children
       .map((c) => {
         if (t.isJSXText(c)) {
-          const txt = c.value.trim();
+          const txt = normalizeJsxText(c.value);
           return txt ? t.stringLiteral(txt) : null;
         }
         if (t.isJSXElement(c) || t.isJSXFragment(c)) return transformJsxNode(c, context);

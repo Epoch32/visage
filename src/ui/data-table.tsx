@@ -62,9 +62,9 @@ export function DataTable<T extends Record<string, any>>(props: DataTableProps<T
 
   const getRowId = (row: T, index?: number): string => {
     const idx = index !== undefined ? index : paginatedData().indexOf(row);
-    if (props.getRowId) return props.getRowId(row, idx >= 0 ? idx : 0);
+    if (props.getRowId) return props.getRowId(row, Math.max(idx, 0));
     if (row && typeof row === "object" && "id" in row) return String(row.id);
-    return String(idx >= 0 ? idx : 0);
+    return String(Math.max(idx, 0));
   };
 
   // 1. Filtered Data (memoized)
