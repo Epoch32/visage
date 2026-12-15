@@ -215,12 +215,15 @@ export function processElement(
       const child = element.children[i]!;
 
       if (t.isJSXText(child)) {
-        if (/[\r\n]/.test(child.value) && child.value.trim() === "") {
-          continue;
-        }
-        const trimmed = child.value.replace(/\s+/g, " ").trim();
-        if (trimmed) {
-          childrenHtml += escapeHtml(trimmed);
+        const text = /[\r\n]/.test(child.value)
+          ? child.value
+              .split(/\r\n|\r|\n/)
+              .map((line) => line.trim())
+              .filter(Boolean)
+              .join(" ")
+          : child.value.replace(/[ \t]+/g, " ");
+        if (text) {
+          childrenHtml += escapeHtml(text);
           if (!lastChildWasText) {
             childDomIndex++;
             lastChildWasText = true;
