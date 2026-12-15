@@ -1,6 +1,6 @@
 import * as t from "@babel/types";
-import { normalizeJsxText } from "./elements";
 import type { CompilerContext } from "../types";
+import { normalizeJsxText } from "./elements";
 
 export function isComponentTag(name: string): boolean {
   return /^[A-Z]/.test(name) || name.includes(".");
