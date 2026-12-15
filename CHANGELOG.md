@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.3.1](https://github.com/Epoch32/visage/compare/v2.3.0...v2.3.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* **compiler:** preserve single-line JSXText whitespace ([bf55a1b](https://github.com/Epoch32/visage/commit/bf55a1bc117e3fa85d72d41be4be6b37807695fb))
+
 ## [2.3.0](https://github.com/Epoch32/visage/compare/v2.2.0...v2.3.0) (2026-10-28)
 
 
