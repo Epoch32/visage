@@ -42,10 +42,12 @@ export {
   insertChild,
   isReactive,
   type ReactiveValue,
+  removeNodes,
   resolveValue
 } from "./insert";
 export {
   applyProp,
   setAttribute,
+  setElementClass,
   setStyleProperty
 } from "./props";

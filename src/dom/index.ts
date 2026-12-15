@@ -40,7 +40,9 @@ export {
   insertChild,
   isReactive,
   type ReactiveValue,
+  removeNodes,
   render,
   resolveValue,
-  setAttribute
+  setAttribute,
+  setElementClass
 } from "./render";

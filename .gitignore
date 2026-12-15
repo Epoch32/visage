@@ -23,3 +23,6 @@ src-native/
 
 # Preserve template files
 !src/vite/templates/*.zig
+
+.agents/teamwork/
+tests/m2-empirical-challenge.test.tsx
