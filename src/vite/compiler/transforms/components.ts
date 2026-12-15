@@ -1,4 +1,5 @@
 import * as t from "@babel/types";
+import { normalizeJsxText } from "./elements";
 import type { CompilerContext } from "../types";
 
 export function isComponentTag(name: string): boolean {
@@ -82,7 +83,7 @@ export function transformComponentElement(
   const childrenNodes = node.children
     .map((c) => {
       if (t.isJSXText(c)) {
-        const txt = c.value.trim();
+        const txt = normalizeJsxText(c.value);
         return txt ? t.stringLiteral(txt) : null;
       }
       if (t.isJSXExpressionContainer(c)) {

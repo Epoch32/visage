@@ -29,6 +29,17 @@ import {
 export { normalizeAttributeName } from "./element-static";
 export { generateTemplateInstance } from "./template-instance";
 
+export function normalizeJsxText(raw: string): string {
+  if (/[\r\n]/.test(raw)) {
+    return raw
+      .split(/\r\n|\r|\n/)
+      .map((line) => line.trim())
+      .filter(Boolean)
+      .join(" ");
+  }
+  return raw.replace(/[ \t]+/g, " ");
+}
+
 export function processElement(
   element: t.JSXElement,
   currentPath: DomNavStep[],
@@ -215,13 +226,7 @@ export function processElement(
       const child = element.children[i]!;
 
       if (t.isJSXText(child)) {
-        const text = /[\r\n]/.test(child.value)
-          ? child.value
-              .split(/\r\n|\r|\n/)
-              .map((line) => line.trim())
-              .filter(Boolean)
-              .join(" ")
-          : child.value.replace(/[ \t]+/g, " ");
+        const text = normalizeJsxText(child.value);
         if (text) {
           childrenHtml += escapeHtml(text);
           if (!lastChildWasText) {
